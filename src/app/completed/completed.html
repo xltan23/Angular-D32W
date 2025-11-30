@@ -1,0 +1,19 @@
+<h3>Completed Tasks</h3>
+
+<!-- Task array is empty -->
+@if (completedTasks.length<=0) {
+    <span>You have no completed tasks</span>
+}
+
+@if (completedTasks.length>0) {
+    @for (t of completedTasks; track $index) {
+        <div>
+            <h4>{{ t.description }}</h4>
+            <div>
+                <span>Priority: {{ t.priority }}</span>
+                <br>
+                <span>Due Date: {{ t.due }}</span>
+            </div>
+        </div>
+    }
+}

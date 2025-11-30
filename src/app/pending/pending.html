@@ -1,0 +1,20 @@
+<h3>Pending Tasks</h3>
+
+<!-- Task array is empty -->
+@if (tasks.length<=0) {
+    <span>You have no pending tasks</span>
+}
+
+@if (tasks.length>0) {
+    @for (t of tasks; track $index) {
+        <div>
+            <h4>{{ t.description }}</h4>
+            <div>
+                <span>Priority: {{ t.priority }}</span>
+                <br>
+                <span>Due Date: {{ t.due }}</span>
+            </div>
+            <button type="button" (click)="shiftToComplete(t)">Completed</button>
+        </div>
+    }
+}
